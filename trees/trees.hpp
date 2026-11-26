@@ -19,6 +19,7 @@ class TreeNode{
 
     public:
         T data;
+        int key;
         size_t color;
         size_t multiplicity;
         TreeNode* left = nullptr; // for classic implementation of a binary tree
@@ -49,13 +50,15 @@ class Tree{
 
         Tree();
         // ~Tree();
-        void executeTreeWalk(int WALK_TYPE);
-        void executeTreeWalk(int WALK_TYPE, std::vector <T> &nums);
-
+        template <class F>
+        void executeTreeWalk(int *order, int* when, F&& func);
         void recursivelyDeleteNodes(TreeNode<T> *root);
-        void inOrderWalk(TreeNode<T>* root);
-        void preOrderWalk(TreeNode<T>* root);
-        void postOrderWalk(TreeNode<T>* root);
+        template <class F>
+        void inOrderWalk(TreeNode<T>* root, F&& func);
+        template <classT> 
+        void preOrderWalk(TreeNode<T>* root, F&& func);
+        template <class T>
+        void postOrderWalk(TreeNode<T>* root, F&& func);
         void inOrderWalk(TreeNode<T>* root, std::vector <T> &nums);
         void preOrderWalk(TreeNode<T>* root, std::vector <T> &nums);
         void postOrderWalk(TreeNode<T>* root, std::vector <T> &nums);
@@ -71,10 +74,10 @@ class BST: public Tree<T>{
         BST();
         TreeNode<T>* treeMinimum(TreeNode<T>* root);
         TreeNode<T>* treeMaximum(TreeNode<T>* root);
-        TreeNode<T>* search(T& value);
-        TreeNode<T>* successor(T &value); // but what about nodes with the same value?
-        TreeNode<T>* predecessor(T &value); // but what about nodes with the same value?
-        TreeNode<T>* searchNode(T& value); 
+        TreeNode<T>* search(T value);
+        TreeNode<T>* successor(T value); // but what about nodes with the same value?
+        TreeNode<T>* predecessor(T value); // but what about nodes with the same value?
+        TreeNode<T>* search(TreeNode<T>* v); 
         
         void Transplant(TreeNode<T>* a, TreeNode<T> *b, bool deleteTree); // transplant function for tree modification operations 
         
@@ -309,7 +312,7 @@ bool BST<T>::insertNode(T& value){
 }
 
 template <class T>
-TreeNode<T>* BST<T>::search(T& value){
+TreeNode<T>* BST<T>::search(T value){
     TreeNode<T>* temp = this->root;
     while(temp){
         if(temp->data == value) return temp;
@@ -336,7 +339,7 @@ TreeNode<T>* BST<T>::treeMaximum(TreeNode<T>* root){
 }
 
 template <class T>
-TreeNode<T>* BST<T>::successor(T& value){
+TreeNode<T>* BST<T>::successor(T value){
     TreeNode<T>* me = this->search(value);
     if(!me) return me;
     if(me->right) return this->treeMinimum(me->right);
@@ -349,7 +352,7 @@ TreeNode<T>* BST<T>::successor(T& value){
 }
 
 template <class T>
-TreeNode<T>* BST<T>::predecessor(T& value){
+TreeNode<T>* BST<T>::predecessor(T value){
     TreeNode<T> *me = this->search(value);
     if(!me) return me;
     if(me->left) return this->treeMaximum(me->left);
@@ -469,6 +472,7 @@ TreeNode<T> RBTree<T>::search(T& value){
     return temp;
 }
 
+
 template <class T>
 void RBTree<T>::rbTreeInsertFixup(TreeNode<T>* point){
     TreeNode<T>* node = point;
@@ -542,7 +546,7 @@ bool RBTree<T>::insertNode(T& value){
         else{
             if(t->left) t = t->left;
             else break;
-        }
+        } 
     }
     if(value < t){
         t->left = new TreeNode<T>(value);
@@ -558,6 +562,7 @@ bool RBTree<T>::insertNode(T& value){
     return true;
 }
 
-
+// TO DO: Write code for tree delete
+    
 
 #endif
