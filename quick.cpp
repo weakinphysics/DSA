@@ -56,7 +56,7 @@ class SegmentTreeNode{
             this->value = updatedValue;
             return updatedValue - prev;
         }
-        int mid == (start + end)/2;
+        int mid = (start + end)/2;
         int delta = 0;
         if(index < mid) delta = this->left->update(index, updatedValue);
         else delta = this->right->update(index, updatedValue);
@@ -68,7 +68,7 @@ class SegmentTreeNode{
 /////////////////// ARRAY METHODS 
 
 
-vector <int> construct(vector <int> &nums){
+vector <long long int> construct(vector <int> &nums){
     int n = nums.size();
     long long int sum = 0;
     vector <long long> pfs;
@@ -78,9 +78,9 @@ vector <int> construct(vector <int> &nums){
     }
     vector <long long int> segmentTree(2*n, -1);
     deque<vector<int>>dq;
-    dq.push({0, n-1, 0});
+    dq.push_back({0, n-1, 0});
     while(!dq.empty()){
-        v = dq.front();
+        vector <int> v = dq.front();
         dq.pop_front();
         int rs = v[0]; int re = v[1]; int index = v[2];
         if(rs == re){
@@ -120,7 +120,7 @@ long long update(int start, int end, int index, int updateIndex, int updatedValu
     long long delta = 0;
     if(updateIndex < mid) long long delta = update(start, mid-1, 2*index+1, updateIndex, updatedValue, segmentTree);
     else delta = update(mid, end, 2*index+2, updateIndex, updatedValue, segmentTree);
-    segmenTree[index] += delta;
+    segmentTree[index] += delta;
     return delta;
 }
 
